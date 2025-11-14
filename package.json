@@ -1,0 +1,32 @@
+{
+  "name": "lazy-viewport-loader",
+  "version": "1.0.0",
+  "description": "Lazy load functions when elements enter viewport using IntersectionObserver",
+  "main": "index.js",
+  "type": "module",
+  "files": [
+    "index.js"
+  ],
+  "keywords": [
+    "lazy-loading",
+    "intersection-observer",
+    "viewport",
+    "lazy",
+    "observer",
+    "performance",
+    "composable"
+  ],
+  "author": "Dima Hulak",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HunterAkeriano/lazy-viewport-loader"
+  },
+  "bugs": {
+    "url": "https://github.com/HunterAkeriano/lazy-viewport-loader/issues"
+  },
+  "homepage": "https://github.com/HunterAkeriano/lazy-viewport-loader#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
