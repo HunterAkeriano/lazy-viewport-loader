@@ -227,7 +227,7 @@ MIT
 
 ## Contributing
 
-Issues and pull requests are welcome on [GitHub](https://github.com/yourusername/lazy-viewport-loader).
+Issues and pull requests are welcome on [GitHub](https://github.com/HunterAkeriano/lazy-viewport-loader).
 
 ---
 
