@@ -1,6 +1,3 @@
-import { useObserver } from '@/js/composables/use-observer.js'
-import { getElement } from '@/js/composables/dom-manipulator.js'
-
 /**
  * Executes a callback function (`fn`) when the specified DOM element becomes visible
  * in the viewport, using IntersectionObserver. Automatically stops observing after first trigger.
@@ -9,31 +6,50 @@ import { getElement } from '@/js/composables/dom-manipulator.js'
  *
  * @param {Function} importFn - The function to execute when the element becomes visible.
  * @param {string} element - A CSS selector for the element to observe.
- * @param {string} args - arguments function
+ * @param {Array} args - arguments function
  * @param {IntersectionObserverInit} [options={ threshold: 0, rootMargin: '100px' }] - Optional IntersectionObserver settings.
- * @returns {Object} The observer instance with control methods like `stopObserving()`.
+ * @returns {Object} An object with a `stopObserving()` method.
  */
 export function useLoadFunction(importFn, element, args = [], options = { threshold: 0, rootMargin: '100px' }) {
-    const targetElement = getElement(element)
+    const targetElement = document.querySelector(element)
 
-    let observer = useObserver({
-        onIntersection: async () => {
-            const module = await importFn()
+    if (!targetElement) {
+        return {
+            stopObserving: () => {},
+        }
+    }
 
-            if (!module) {
-                return
+    const observerOptions = {
+        threshold: 0,
+        rootMargin: '100px',
+        ...options
+    }
+
+    const intersectionCallback = async (entries, observer) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                observer.unobserve(entry.target)
+
+                const module = await importFn()
+
+                if (!module) {
+                    continue;
+                }
+
+                const fn = Object.values(module)[0]
+                if (typeof fn === 'function') {
+                    fn(...args)
+                }
             }
+        }
+    }
 
-            const fn = Object.values(module)[0]
-            if (typeof fn === 'function') {
-                fn(...args)
-            }
+    const observer = new IntersectionObserver(intersectionCallback, observerOptions)
+    observer.observe(targetElement)
 
-            observer.stopObserving()
+    return {
+        stopObserving: () => {
+            observer.unobserve(targetElement)
         },
-        options,
-        targetSelector: targetElement,
-    })
-
-    return observer
+    }
 }
