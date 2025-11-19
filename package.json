@@ -1,6 +1,6 @@
 {
   "name": "lazy-viewport-loader",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lazy load functions when elements enter viewport using IntersectionObserver",
   "main": "index.js",
   "type": "module",
